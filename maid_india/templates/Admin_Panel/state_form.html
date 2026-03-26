@@ -1,0 +1,53 @@
+{% extends "Admin_Panel/base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <h3 class="page-title"> Add State </h3>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Master</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Add State</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="row">
+  <div class="col-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">State Form</h4>
+        <p class="card-description">Add new state</p>
+
+        <!-- Success Message -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="close" data-dismiss="alert">&times;</button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- State Form -->
+        <form method="post" action="/myadmin/add_state" class="forms-sample">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="state_name">State Name</label>
+            <input type="text"
+                   class="form-control"
+                   id="state_name"
+                   name="state_name"
+                   placeholder="Enter State Name"
+                   required>
+          </div>
+
+          <button type="submit" class="btn btn-primary mr-2">Submit</button>
+          <a href="" class="btn btn-light">Cancel</a>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

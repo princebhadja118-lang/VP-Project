@@ -1,0 +1,56 @@
+{% extends "Admin_Panel/base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <h3 class="page-title"> Edit Area </h3>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Master</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Edit Area</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="row">
+  <div class="col-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Area Form</h4>
+        <p class="card-description">Edit Area</p>
+
+
+        <!-- State Form -->
+        <form method="post" action="/myadmin/update_area/{{area.id}}" class="forms-sample">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label >Area Name</label>
+            <input type="text"
+                   class="form-control"
+                   id="area_name"
+                   name="area_name"
+                   value="{{area.area_name}}"
+                   required>
+            
+          </div>
+
+            <div class="form-group">
+                    <label for="state">City Name</label>
+                    <select class="form-control" name="city_id" id="city_id" required>
+                        <option value="">-- Select City --</option>
+                        {% for i in cities %}
+                        <option value="{{ i.id }}" {% if area.city_id == i.id %}selected{% endif %}>{{i.city_name}}</option>
+                        {% endfor %}
+                    </select>
+             </div>
+
+
+          <button type="submit" class="btn btn-primary mr-2">Update</button>
+          <a href="" class="btn btn-light">Cancel</a>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

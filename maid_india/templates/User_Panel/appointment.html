@@ -1,0 +1,103 @@
+{% extends "User_Panel/base.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">
+                        Appointment
+                    </h5>
+                    <h1 class="display-4">
+                        Book a Maid / Helper for Your Home
+                    </h1>
+                </div>
+
+                <p class="text-white mb-5">
+                    Choose from verified and trained maids, nannies, and on-demand helpers for your home.
+                    Flexible plans, affordable rates, and reliable service for complete peace of mind.
+                </p>
+
+                <!-- ONLY FIXED PART: RESPONSIVE BUTTONS -->
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    <a class="btn btn-dark rounded-pill py-3 px-5"
+                       href="/user/appointment">
+                        Book Now
+                    </a>
+                    <a class="btn btn-outline-dark rounded-pill py-3 px-5"
+                       href="/user/service">
+                        View Services
+                    </a>
+                </div>
+                <!-- END FIX -->
+
+            </div>
+
+            <div class="col-lg-6">
+                <div class="bg-white text-center rounded p-4 p-md-5">
+                    <h1 class="mb-4">Book Your Helper</h1>
+
+                    <form method="POST" action="/user/appointment">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <div class="col-12 col-sm-6">
+                                <select class="form-select bg-light border-0"
+                                        name="service" style="height: 55px;">
+                                    <option selected>Select Service</option>
+                                    <option value="fulltime">Full-Time Maid</option>
+                                    <option value="parttime">Part-Time Maid</option>
+                                    <option value="ondemand">On-Demand Helper</option>
+                                    <option value="nanny">Babysitter / Nanny</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0"
+                                       name="name" placeholder="Your Name"
+                                       style="height: 55px;">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="email" class="form-control bg-light border-0"
+                                       name="email" placeholder="Your Email"
+                                       style="height: 55px;">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0"
+                                       name="phone" placeholder="Phone Number"
+                                       style="height: 55px;">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0"
+                                       name="date" placeholder="Select Date"
+                                       style="height: 55px;">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0"
+                                       name="time" placeholder="Select Time"
+                                       style="height: 55px;">
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3"
+                                        type="submit">
+                                    Book Now
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

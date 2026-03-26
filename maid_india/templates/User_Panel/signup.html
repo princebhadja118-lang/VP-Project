@@ -1,0 +1,189 @@
+{% extends "User_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-4">
+        <div class="row gx-5 align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-5 text-white mb-4 mb-lg-0">
+                <h5 class="text-uppercase border-bottom border-5 d-inline-block mb-3">Join Us</h5>
+                <h1 class="display-5 mb-4">Create Your Account Easily</h1>
+                <p class="mb-4">
+                    Sign up and get access to trusted helpers near you.
+                </p>
+                <ul class="list-unstyled fs-6">
+                    <li class="mb-2"><i class="fa fa-check-circle me-2"></i>Verified Helpers</li>
+                    <li class="mb-2"><i class="fa fa-check-circle me-2"></i>Flexible Hiring</li>
+                    <li class="mb-2"><i class="fa fa-check-circle me-2"></i>24/7 Support</li>
+                </ul>
+            </div>
+
+            <!-- FORM -->
+            <div class="col-lg-7">
+                <div class="bg-white rounded shadow p-5">
+                    <h3 class="text-center mb-4">Sign Up</h3>
+
+                    {% for message in messages %}
+                    <div class="alert alert-danger">{{ message }}</div>
+                    {% endfor %}
+
+                    <form action="/user/register_store" id="signupForm" method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <!-- Name Fields -->
+                            <div class="col-md-6">
+                                <input type="text" name="firstname" class="form-control py-2" placeholder="First Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="lastname" class="form-control py-2" placeholder="Last Name" required>
+                            </div>
+
+                            <!-- Username and Email -->
+                            <div class="col-md-6">
+                                <input type="text" name="username" class="form-control py-2" placeholder="Username" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" name="email" class="form-control py-2" placeholder="Email" required>
+                            </div>
+
+                            <!-- Password Fields -->
+                            <div class="col-md-6">
+                                <input type="password" id="password" name="password" class="form-control py-2" placeholder="Password" required minlength="6">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="password" id="cpassword" name="cpassword" class="form-control py-2" placeholder="Confirm Password" required minlength="6">
+                            </div>
+
+                            <!-- Contact & DOB -->
+                            <div class="col-md-6">
+                                <input type="tel" name="contact" class="form-control py-2" placeholder="Contact Number" pattern="[0-9]{10}" required>
+                                <small class="text-muted">Enter 10-digit number</small>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="date" name="dob" class="form-control py-2" required>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="col-md-6 d-flex align-items-center gap-4">
+                                <label class="mb-0 fw-bold">Gender:</label>
+                                <label class="mb-0">
+                                    <input type="radio" name="gender" value="Male" required> Male
+                                </label>
+                                <label class="mb-0">
+                                    <input type="radio" name="gender" value="Female" required> Female
+                                </label>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="col-md-6">
+                                <textarea name="address" class="form-control py-2" placeholder="Address" rows="1" required></textarea>
+                            </div>
+
+                            <!-- Dropdowns -->
+                            <div class="col-md-4">
+                                <select name="state_id" id="state_id" class="form-select py-2" required>
+                                    <option value="">-- Select State --</option>
+                                    {% for i in states %}
+                                    <option value="{{ i.id }}">{{ i.state_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <select name="city_id" id="city_id" class="form-select py-2" required>
+                                    <option value="">-- Select City --</option>
+                                    {% for i in cities %}
+                                    <option value="{{ i.id }}" data-state="{{ i.state_id }}">{{ i.city_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <select name="area_id" id="area_id" class="form-select py-2" required>
+                                    <option value="">-- Select Area --</option>
+                                    {% for i in area %}
+                                    <option value="{{ i.id }}" data-city="{{ i.city_id }}">{{ i.area_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <script>
+                            document.getElementById('state_id').addEventListener('change', function(){
+                                var sid = this.value;
+                                var citySelect = document.getElementById('city_id');
+                                var areaSelect = document.getElementById('area_id');
+                                citySelect.innerHTML = '<option value="">-- Select City --</option>';
+                                areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+                                document.querySelectorAll('#city_id option[data-state]').forEach(function(opt){
+                                    if(opt.getAttribute('data-state') == sid){
+                                        citySelect.appendChild(opt.cloneNode(true));
+                                    }
+                                });
+                            });
+                            document.getElementById('city_id').addEventListener('change', function(){
+                                var cid = this.value;
+                                var areaSelect = document.getElementById('area_id');
+                                areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+                                document.querySelectorAll('#area_id option[data-city]').forEach(function(opt){
+                                    if(opt.getAttribute('data-city') == cid){
+                                        areaSelect.appendChild(opt.cloneNode(true));
+                                    }
+                                });
+                            });
+
+                            // Store all options on page load
+                            var allCities = [];
+                            var allAreas = [];
+                            document.querySelectorAll('#city_id option[data-state]').forEach(function(o){ allCities.push(o.cloneNode(true)); });
+                            document.querySelectorAll('#area_id option[data-city]').forEach(function(o){ allAreas.push(o.cloneNode(true)); });
+
+                            document.getElementById('state_id').addEventListener('change', function(){
+                                var sid = this.value;
+                                var citySelect = document.getElementById('city_id');
+                                var areaSelect = document.getElementById('area_id');
+                                citySelect.innerHTML = '<option value="">-- Select City --</option>';
+                                areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+                                allCities.forEach(function(opt){
+                                    if(opt.getAttribute('data-state') == sid) citySelect.appendChild(opt.cloneNode(true));
+                                });
+                            });
+                            document.getElementById('city_id').addEventListener('change', function(){
+                                var cid = this.value;
+                                var areaSelect = document.getElementById('area_id');
+                                areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+                                allAreas.forEach(function(opt){
+                                    if(opt.getAttribute('data-city') == cid) areaSelect.appendChild(opt.cloneNode(true));
+                                });
+                            });
+                            </script>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2">
+                                    Create Account
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-4">
+                        <span class="text-muted">Already have an account?</span>
+                        <a href="/user/login" class="fw-bold text-primary">Login</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

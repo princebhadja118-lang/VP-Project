@@ -1,0 +1,217 @@
+/********** Template CSS **********/
+:root {
+    --primary: #13C5DD;
+    --secondary: #354F8E;
+    --light: #EFF5F9;
+    --dark: #1D2A4D;
+}
+
+/* ================= LINKS STYLE ================= */
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.navbar .nav-link.active {
+    color: var(--primary) !important;
+}
+
+.navbar .nav-link::before {
+    display: none !important;
+}
+
+a:visited {
+    color: inherit;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    font-weight: 700;
+    transition: .5s;
+}
+
+.btn:hover {
+    box-shadow: 0 8px 6px -6px #555555;
+}
+
+.btn-primary {
+    color: #FFFFFF;
+}
+
+/* ================= BUTTON SIZES ================= */
+.btn-square { width: 36px; height: 36px; }
+.btn-sm-square { width: 28px; height: 28px; }
+.btn-lg-square { width: 46px; height: 46px; }
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+/* ================= BACK TO TOP ================= */
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 30px;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+    z-index: 99;
+}
+
+/* ================= NAVBAR ================= */
+.navbar-light .navbar-nav .nav-link {
+    font-family: 'Jost', sans-serif;
+    margin-left: 30px;
+    padding: 30px 0;
+    font-size: 18px;
+    color: var(--dark) !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+}
+
+/* remove animation line */
+.navbar-light .navbar-nav .nav-link::before {
+    display: none !important;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link  {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+}
+
+/* ================= HERO ================= */
+.hero-header {
+    background: url(../img/hero.jpg) top right no-repeat;
+    background-size: cover;
+}
+
+/* ================= SERVICE ================= */
+.service-item {
+    position: relative;
+    height: 350px;
+    padding: 0 30px;
+    transition: .5s;
+}
+
+.service-item .service-icon {
+    width: 150px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    border-radius: 50%;
+    transform: rotate(-14deg);
+}
+
+.service-item .service-icon i {
+    transform: rotate(15deg);
+}
+
+.service-item a.btn {
+    position: absolute;
+    width: 60px;
+    bottom: -48px;
+    left: 50%;
+    margin-left: -30px;
+    opacity: 0;
+}
+
+.service-item:hover a.btn {
+    bottom: -24px;
+    opacity: 1;
+}
+
+/* ================= PRICE ================= */
+.price-carousel::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 50%;
+    bottom: 0;
+    left: 0;
+    background: var(--primary);
+    border-radius: 8px 8px 50% 50%;
+    z-index: -1;
+}
+
+/* ================= TEAM ================= */
+.team-carousel .owl-nav {
+    position: absolute;
+    padding: 0 45px;
+    width: 100%;
+    height: 45px;
+    top: calc(50% - 22.5px);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ================= FOOTER LINKS ================= */
+.container-fluid.bg-dark a {
+    color: var(--light) !important;
+    text-decoration: none !important;
+}
+
+.container-fluid.bg-dark a:hover {
+    color: var(--primary) !important;
+}
+
+/* ================= TRUST SECTION ================= */
+.trust-section {
+    background: #f8fbff;
+    padding: 80px 0;
+}
+
+.trust-title {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.trust-title span {
+    color: #2563eb;
+}
+
+.trust-subtitle {
+    max-width: 700px;
+    margin: 15px auto 0;
+    color: #64748b;
+}
+
+/* ================= CARDS ================= */
+.stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.05);
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.05);
+}
+
+/* COLORS */
+.pink { color: #ec4899; }
+.blue { color: #2563eb; }
+.green { color: #16a34a; }
+.yellow { color: #f59e0b; }

@@ -1,0 +1,56 @@
+{% extends "Admin_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="page-header">
+    <h3 class="page-title">Tables</h3>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Tables</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Basic Tables</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Page Content -->
+  <div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <h4 class="card-title">User Table</h4>
+          <p class="card-description">
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>User Name</th>
+                  <th>Email</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in users %}
+                <tr>
+                  <th>{{i.id}}</th>
+                  <th>{{i.user.first_name}}</th>
+                  <th>{{i.user.last_name}}</th>
+                  <th>{{i.user.username}}</th>
+                  <th>{{i.user.email}}</th>
+                  <th><a class="btn-sm btn-info" href="/myadmin/User_Detail/{{i.id}}">Detail</a></th>
+                </tr>
+                {% endfor %}
+              </tbody>  
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

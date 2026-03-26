@@ -1,0 +1,116 @@
+{% extends "User_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- FEEDBACK SECTION -->
+<div class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 mb-5 mb-lg-0 text-white">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">
+                        Feedback
+                    </h5>
+                    <h1 class="display-4">We Value Your Feedback</h1>
+                </div>
+                <p class="mb-5">
+                    Your feedback helps us improve our services and customer experience.
+                    Please share your thoughts with us.
+                </p>
+                <ul class="list-unstyled fs-5">
+                    <li class="mb-3">
+                        <i class="fa fa-check-circle me-2"></i>Quick & Easy
+                    </li>
+                    <li class="mb-3">
+                        <i class="fa fa-check-circle me-2"></i>Your Opinion Matters
+                    </li>
+                    <li class="mb-3">
+                        <i class="fa fa-check-circle me-2"></i>Helps Us Improve
+                    </li>
+                </ul>
+            </div>
+
+            <!-- FEEDBACK FORM -->
+            <div class="col-lg-6">
+                <div class="bg-white text-center rounded p-5 shadow">
+                    <h1 class="mb-4">Submit Feedback</h1>
+
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="name"
+                                    class="form-control bg-light border-0"
+                                    placeholder="Your Name"
+                                    style="height: 55px;" required>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <input type="email" name="email"
+                                    class="form-control bg-light border-0"
+                                    placeholder="Your Email"
+                                    style="height: 55px;" required>
+                            </div>
+
+                            <div class="col-12">
+                                <select name="service_used"
+                                    class="form-select bg-light border-0"
+                                    style="height: 55px;" required>
+                                    <option value="" selected>Select Service</option>
+                                    <option value="full_time">Full-Time Maid</option>
+                                    <option value="part_time">Part-Time Maid</option>
+                                    <option value="cook">Cook</option>
+                                    <option value="babysitter">Babysitter</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <select name="rating"
+                                    class="form-select bg-light border-0"
+                                    style="height: 55px;" required>
+                                    <option value="" selected>Rate Our Service</option>
+                                    <option value="5">★★★★★ Excellent</option>
+                                    <option value="4">★★★★ Very Good</option>
+                                    <option value="3">★★★ Good</option>
+                                    <option value="2">★★ Fair</option>
+                                    <option value="1">★ Poor</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <textarea name="feedback"
+                                    class="form-control bg-light border-0"
+                                    rows="5"
+                                    placeholder="Your Feedback"
+                                    required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit"
+                                    class="btn btn-primary w-100 py-3 rounded-pill">
+                                    Submit Feedback
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <div class="mt-4">
+                        <span class="text-muted">Have questions?</span>
+                        <a href="/user/contact" class="text-primary fw-bold">
+                            Contact Us
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

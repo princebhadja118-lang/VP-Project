@@ -1,0 +1,164 @@
+{% extends "User_Panel/base.html" %}
+
+{% load static %}
+
+{% block content %}
+<!-- Service Packages Start -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 500px;">
+            <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Our Services</h5>
+            <h1 class="display-4">Affordable Maid & Helper Packages</h1>
+        </div>
+        <div class="owl-carousel price-carousel position-relative" style="padding: 0 30px 45px 30px;">
+            
+            <!-- Full-Time Maid -->
+            <div class="bg-light rounded text-center mx-2">
+                <div class="position-relative">
+                    <img class="img-fluid rounded-top" src="{% static 'img/fulltime.jpg' %}" alt="Full-Time Maid" style="height:250px; object-fit:cover;">
+                    <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
+                        style="background: rgba(29, 42, 77, 0.8);">
+                        <h3 class="text-primary">Full-Time Maid</h3>
+                        <h1 class="display-4 text-white mb-0">
+                            <small class="align-top fw-normal" style="font-size: 22px; line-height: 45px;">₹</small>12000
+                            <small class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/Month</small>
+                        </h1>
+                    </div>
+                </div>
+                <div class="text-center py-4">
+                    <p>Trained & Verified Staff</p>
+                    <p>Daily Cleaning Services</p>
+                    <p>Flexible Timing</p>
+                    <p>Reliable & Trustworthy</p>
+                    <a href="/user/appointment" class="btn btn-primary rounded-pill py-2 px-4 my-2">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Part-Time Maid -->
+            <div class="bg-light rounded text-center mx-2">
+                <div class="position-relative">
+                    <img class="img-fluid rounded-top" src="{% static 'img/parttime.jpg' %}" alt="Part-Time Maid" style="height:250px; object-fit:cover;">
+                    <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
+                        style="background: rgba(29, 42, 77, 0.8);">
+                        <h3 class="text-primary">Part-Time Maid</h3>
+                        <h1 class="display-4 text-white mb-0">
+                            <small class="align-top fw-normal" style="font-size: 22px; line-height: 45px;">₹</small>6000
+                            <small class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/Month</small>
+                        </h1>
+                    </div>
+                </div>
+                <div class="text-center py-4">
+                    <p>Flexible Hours</p>
+                    <p>Verified Professionals</p>
+                    <p>Daily or Weekly</p>
+                    <p>Affordable Rates</p>
+                    <a href="/user/appointment" class="btn btn-primary rounded-pill py-2 px-4 my-2">Book Now</a>
+                </div>
+            </div>
+
+            <!-- On-Demand Helper -->
+            <div class="bg-light rounded text-center mx-2">
+                <div class="position-relative">
+                    <img class="img-fluid rounded-top" src="{% static 'img/ondemand.jpg' %}" alt="On-Demand Helper" style="height:250px; object-fit:cover;">
+                    <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
+                        style="background: rgba(29, 42, 77, 0.8);">
+                        <h3 class="text-primary">On-Demand Helper</h3>
+                        <h1 class="display-4 text-white mb-0">
+                            <small class="align-top fw-normal" style="font-size: 22px; line-height: 45px;">₹</small>500
+                            <small class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/Hour</small>
+                        </h1>
+                    </div>
+                </div>
+                <div class="text-center py-4">
+                    <p>Hourly Services</p>
+                    <p>Verified & Trained Staff</p>
+                    <p>Flexible Booking</p>
+                    <p>Instant Help</p>
+                    <a href="/user/appointment" class="btn btn-primary rounded-pill py-2 px-4 my-2">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Babysitter / Nanny -->
+            <div class="bg-light rounded text-center mx-2">
+                <div class="position-relative">
+                    <img class="img-fluid rounded-top" src="{% static 'img/nanny.jpg' %}" alt="Babysitter / Nanny" style="height:250px; object-fit:cover;">
+                    <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
+                        style="background: rgba(29, 42, 77, 0.8);">
+                        <h3 class="text-primary">Babysitter / Nanny</h3>
+                        <h1 class="display-4 text-white mb-0">
+                            <small class="align-top fw-normal" style="font-size: 22px; line-height: 45px;">₹</small>8000
+                            <small class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/Month</small>
+                        </h1>
+                    </div>
+                </div>
+                <div class="text-center py-4">
+                    <p>Experienced Caretakers</p>
+                    <p>Daily / Weekly Plans</p>
+                    <p>Safe & Reliable</p>
+                    <p>Flexible Timing</p>
+                    <a href="/user/appointment" class="btn btn-primary rounded-pill py-2 px-4 my-2">Book Now</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Service Packages End -->
+
+<!-- Appointment Start -->
+<div class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Appointment</h5>
+                    <h1 class="display-4">Book a Maid / Helper for Your Home</h1>
+                </div>
+                <p class="text-white mb-5">Choose from verified and trained maids, nannies, and on-demand helpers for your home. Flexible plans, affordable rates, and reliable service for complete peace of mind.</p>
+                <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="/user/appointment">Book Now</a>
+                <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="/user/service">View Services</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-white text-center rounded p-4 p-md-5">
+                    <h1 class="mb-4">Book Your Helper</h1>
+                    <form method="POST" action="/user/appointment/">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <select class="form-select bg-light border-0" name="service" style="height: 55px;">
+                                    <option selected>Select Service</option>
+                                    <option value="fulltime">Full-Time Maid</option>
+                                    <option value="parttime">Part-Time Maid</option>
+                                    <option value="ondemand">On-Demand Helper</option>
+                                    <option value="nanny">Babysitter / Nanny</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0" name="name" placeholder="Your Name" style="height: 55px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="email" class="form-control bg-light border-0" name="email" placeholder="Your Email" style="height: 55px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0" name="phone" placeholder="Phone Number" style="height: 55px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0" name="date" placeholder="Select Date" style="height: 55px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control bg-light border-0" name="time" placeholder="Select Time" style="height: 55px;">
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">Book Now</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Appointment End -->
+
+
+{% endblock %}

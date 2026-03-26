@@ -1,0 +1,71 @@
+{% extends "User_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 mb-5 mb-lg-0 text-white">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Welcome Back</h5>
+                    <h1 class="display-4">Login To Your Account</h1>
+                </div>
+                <p class="mb-5">
+                    Access your account to hire trusted helpers or manage your profile. Safe, secure, and convenient login.
+                </p>
+                <ul class="list-unstyled fs-5">
+                    <li class="mb-3"><i class="fa fa-check-circle me-2"></i>Fast & Secure Access</li>
+                    <li class="mb-3"><i class="fa fa-check-circle me-2"></i>Manage Your Bookings</li>
+                    <li class="mb-3"><i class="fa fa-check-circle me-2"></i>24/7 Support</li>
+                </ul>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="col-lg-6">
+                <div class="bg-white text-center rounded p-5 shadow">
+                    <h1 class="mb-4">Login</h1>
+                    <form action="/user/login_check" method="POST">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <input type="text" class="form-control bg-light border-0" placeholder="User Name" style="height: 55px;" name="username">
+                            </div>
+
+                            <div class="col-12">
+                                <input type="password" class="form-control bg-light border-0" placeholder="Password" style="height: 55px;" name="password">
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember Me</label>
+                                </div>
+                                <a href="/user/forgot_password" class="text-primary">Forgot Password?</a>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3 rounded-pill" type="submit">
+                                    Login
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <div class="mt-4">
+                        <span class="text-muted">Don't have an account?</span>
+                        <a href="/user/signup" class="text-primary fw-bold">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

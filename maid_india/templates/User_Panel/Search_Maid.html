@@ -1,0 +1,158 @@
+{% extends "User_Panel/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- Page Header Start -->
+<div class="container-fluid bg-primary py-5 mb-5">
+    <div class="container py-5">
+        <div class="text-center">
+            <h1 class="text-white display-4">Search Maid</h1>
+            <p class="text-white mb-0">
+                Find verified maids & home helpers by location and service type
+            </p>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Search Filter Start -->
+<div class="container mb-5">
+    <div class="bg-light rounded p-4 shadow-sm">
+        <form method="GET">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Service Type</label>
+                    <select class="form-select">
+                        <option selected>Choose Service</option>
+                        <option>Full-Time Maid</option>
+                        <option>Part-Time Maid</option>
+                        <option>Live-in Maid</option>
+                        <option>Babysitter / Nanny</option>
+                        <option>On-Demand Helper</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">State</label>
+                    <select class="form-select">
+                        <option selected>Select State</option>
+                        <option>Maharashtra</option>
+                        <option>Karnataka</option>
+                        <option>Delhi</option>
+                        <option>Uttar Pradesh</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">City</label>
+                    <select class="form-select">
+                        <option selected>Select City</option>
+                        <option>Mumbai</option>
+                        <option>Pune</option>
+                        <option>Bangalore</option>
+                        <option>Delhi</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Area</label>
+                    <input type="text" class="form-control" placeholder="Eg: Andheri, Whitefield">
+                </div>
+
+                <div class="col-md-9">
+                    <label class="form-label fw-bold">Keyword</label>
+                    <input type="text" class="form-control"
+                        placeholder="Search by name, skill, experience">
+                </div>
+
+                <div class="col-md-3 d-grid align-items-end">
+                    <button class="btn btn-primary btn-lg">
+                        <i class="fa fa-search me-2"></i> Search Maid
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Search Filter End -->
+
+<!-- Search Results Start -->
+<div class="container py-4">
+    <div class="row g-4">
+
+        <!-- Maid Card -->
+        <div class="col-lg-6">
+            <div class="team-item bg-light rounded overflow-hidden shadow-sm">
+                <div class="row g-0">
+                    <div class="col-4">
+                        <img src="{% static 'User_Panel/img/person-2.jpg' %}" class="img-fluid h-100"
+                            style="object-fit:cover;">
+                    </div>
+                    <div class="col-8 d-flex flex-column">
+                        <div class="p-4">
+                            <h4 class="mb-1">Priya Sharma</h4>
+                            <span class="text-primary fst-italic">Full-Time Maid</span>
+                            <p class="mt-2 mb-1">
+                                <i class="fa fa-map-marker-alt text-primary me-2"></i>
+                                Andheri, Mumbai, Maharashtra
+                            </p>
+                            <p class="mb-2">
+                                5+ years experience in cooking, cleaning & home care.
+                            </p>
+                        </div>
+                        <div class="border-top p-3 text-end">
+                            <a href="/user/View_profile_Maid" class="btn btn-sm btn-outline-primary">
+                                View Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maid Card -->
+        <div class="col-lg-6">
+            <div class="team-item bg-light rounded overflow-hidden shadow-sm">
+                <div class="row g-0">
+                    <div class="col-4">
+                        <img src="{% static 'User_Panel/img/person-5.jpg' %}" class="img-fluid h-100"
+                            style="object-fit:cover;">
+                    </div>
+                    <div class="col-8 d-flex flex-column">
+                        <div class="p-4">
+                            <h4 class="mb-1">Sonia Verma</h4>
+                            <span class="text-primary fst-italic">Part-Time Maid</span>
+                            <p class="mt-2 mb-1">
+                                <i class="fa fa-map-marker-alt text-primary me-2"></i>
+                                Whitefield, Bangalore, Karnataka
+                            </p>
+                            <p class="mb-2">
+                                Daily cleaning & kitchen assistance, flexible timing.
+                            </p>
+                        </div>
+                        <div class="border-top p-3 text-end">
+                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                View Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="col-12 text-center mt-4">
+            <button class="btn btn-primary px-5 py-3">
+                Load More Results
+            </button>
+        </div>
+
+    </div>
+</div>
+<!-- Search Results End -->
+
+{% endblock %}

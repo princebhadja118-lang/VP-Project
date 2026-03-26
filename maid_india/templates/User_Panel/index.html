@@ -1,0 +1,390 @@
+{% extends "User_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="container-fluid bg-primary py-5 mb-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 text-white mb-5 mb-lg-0">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">
+                        Maid In India 5
+                    </h5>
+                    <h1 class="display-4 fw-bold">
+                        Trusteds Home Helpers <br> At Your Doorstep
+                    </h1>
+                </div>
+                <p class="fs-5 mb-5">
+                    Find verified maids, cooks, babysitters, and home helpers easily.
+                    Reliable services, quick support, and peace of mind for your family.
+                </p>
+                <a href="/user/inquiry" class="btn btn-light py-3 px-5 rounded-pill me-3">
+                    Send Inquiry
+                </a>
+                <a href="/user/contact" class="btn btn-outline-light py-3 px-5 rounded-pill">
+                    Contact Us
+                </a>
+            </div>
+
+            <!-- RIGHT CARD -->
+            <div class="col-lg-6">
+                <div class="bg-white rounded p-5 shadow text-center">
+                    <h2 class="mb-4">Why Choose Maid In India? 5</h2>
+                    <ul class="list-unstyled fs-5 text-start">
+                        <li class="mb-3">
+                            <i class="fa fa-check-circle text-primary me-2"></i>
+                            Verified & Trained Helpers
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa fa-check-circle text-primary me-2"></i>
+                            Flexible Full-Time & Part-Time Services
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa fa-check-circle text-primary me-2"></i>
+                            Transparent Pricing
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa fa-check-circle text-primary me-2"></i>
+                            24/7 Customer Support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h5 class="text-primary text-uppercase border-bottom border-5 d-inline-block">
+            Our Services
+        </h5>
+        <h1 class="display-5 mt-3">Professional Home Services</h1>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Service Card -->
+        <div class="col-lg-3 col-md-6">
+            <div class="bg-light rounded text-center p-4 h-100 shadow-sm">
+                <i class="fa fa-home fa-3x text-primary mb-3"></i>
+                <h5>Full-Time Maid</h5>
+                <p class="text-muted">
+                    Dedicated help for daily household work.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="bg-light rounded text-center p-4 h-100 shadow-sm">
+                <i class="fa fa-clock fa-3x text-primary mb-3"></i>
+                <h5>Part-Time Maid</h5>
+                <p class="text-muted">
+                    Flexible support based on your schedule.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="bg-light rounded text-center p-4 h-100 shadow-sm">
+                <i class="fa fa-utensils fa-3x text-primary mb-3"></i>
+                <h5>Cook</h5>
+                <p class="text-muted">
+                    Hygienic and delicious home-style cooking.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="bg-light rounded text-center p-4 h-100 shadow-sm">
+                <i class="fa fa-baby fa-3x text-primary mb-3"></i>
+                <h5>Babysitter</h5>
+                <p class="text-muted">
+                    Caring and trustworthy child support.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- OUR MAIDS / HELPERS -->
+<div class="container-fluid py-5 bg-light">
+    <div class="container">
+        <!-- Section Heading -->
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h5 class="text-primary text-uppercase border-bottom border-4 d-inline-block">
+                Our Helpers
+            </h5>
+            <h2 class="fw-bold mt-3">Meet Our Trusted Maids</h2>
+            <p class="text-muted mt-2">
+                Skilled and verified professionals ready to make your home life easier.
+            </p>
+        </div>
+
+        <!-- Carousel -->
+        <div class="owl-carousel team-carousel position-relative">
+
+            <!-- Maid 1 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-1.jpg' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h4 class="card-title">Savita Rani</h4>
+                                <p class="text-primary mb-1">Full-Time Maid</p>
+                                <p class="mb-2">
+                                    8+ years of experience in household cleaning, laundry, and kitchen support.
+                                    Punctual, reliable, and trusted by multiple families.
+                                </p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Deep Cleaning Expert</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Cooking & Kitchen Support</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified & Background Checked</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.9★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maid 2 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-2.jpg' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h4 class="card-title">Kiran Devi</h4>
+                                <p class="text-primary mb-1">Part-Time Maid</p>
+                                <p class="mb-2">
+                                    Skilled in daily cleaning, dusting, and kitchen work.
+                                    Flexible hours and trusted by multiple families.
+                                </p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Daily Cleaning</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Laundry & Kitchen</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified Helper</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.8★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maid 3 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-3.webp' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h4 class="card-title">Sunita Kumari</h4>
+                                <p class="text-primary mb-1">Full-Time Maid</p>
+                                <p class="mb-2">
+                                    Experienced in deep cleaning, laundry, and childcare support.
+                                    Punctual, trustworthy, and hardworking.
+                                </p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Deep Cleaning</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Childcare Support</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified & Trusted</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.9★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add more maids as needed -->
+
+        </div>
+    </div>
+</div>
+<!-- OUR MAIDS END -->
+
+
+<!-- WHY FAMILIES TRUST EZYHELPERS -->
+<section class="trust-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+            <span class="trust-badge">Trusted by 10,000+ Indian Families</span>
+            <h2 class="trust-title">
+                Why Families Trust <span>Maid In India</span>
+            </h2>
+            <p class="trust-subtitle">
+                India's most trusted platform for verified home help.
+                We don’t just connect you with helpers—we ensure they’re
+                qualified, trained, and committed to your family’s safety
+                and satisfaction.
+            </p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card pink">
+                    <div class="icon"><i class="fa-solid fa-heart"></i></div>
+                    <h3>10,000+</h3>
+                    <p>Trusted Families</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card blue">
+                    <div class="icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>5,000+</h3>
+                    <p>Verified Helpers</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card green">
+                    <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>250+</h3>
+                    <p>Locations</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card yellow">
+                    <div class="icon"><i class="fa-solid fa-star"></i></div>
+                    <h3>4.8★</h3>
+                    <p>Customer Rating</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div class="feature-card highlight">
+                    <span class="tag verified">Police Verified</span>
+                    <div class="feature-icon text-success">
+                     <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h5>100% Verified & Background Checked</h5>
+                    <p>
+                        Every helper undergoes rigorous police verification,
+                        skill assessment, and training. DWSSC registered
+                        professionals you can trust.
+                    </p>
+                    <span class="pill green">10,000+ helpers verified</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-card">
+                    <span class="tag instant">Instant Booking</span>
+                    <div class="feature-icon text-primary">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h5>Instant Booking & Flexible Hours</h5>
+                    <p>
+                        From 2-hour help to full-time live-in support.
+                        Book instantly or schedule in advance.
+                    </p>
+                    <span class="pill blue">Help When Needed</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-card">
+                    <span class="tag rated">Top Rated</span>
+                    <div class="feature-icon text-warning">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h5>Highly Rated Professionals</h5>
+                    <p>
+                        4.8/5 average rating from 10,000+ families.
+                        Known for reliability and exceptional service.
+                    </p>
+                    <span class="pill orange">4.8★ rating</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-card">
+                    <span class="tag fair">Fair Pricing</span>
+                    <div class="feature-icon text-success">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <h5>Transparent, Fair Pricing</h5>
+                    <p>
+                        Simple one-time commission.
+                        Pay helpers directly with no hidden charges.
+                    </p>
+                    <span class="pill green">Direct payment model</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-card">
+                    <span class="tag trained">Trained</span>
+                    <div class="feature-icon text-info">
+                      <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h5>Skilled & Trained Professionals</h5>
+                    <p>
+                        All helpers are trained for necessary skills
+                        and quality service before placement.
+                    </p>
+                    <span class="pill green">Skill certified</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-card">
+                    <span class="tag guaranteed">Guaranteed</span>
+                    <div class="feature-icon text-primary">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <h5>Hassle-Free Replacements</h5>
+                    <p>
+                        Not satisfied? We provide a replacement
+                        at no extra cost. Your satisfaction is guaranteed.
+                    </p>
+                    <span class="pill blue">Easy replacements</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<div class="container-fluid bg-primary py-5">
+    <div class="container text-center text-white py-5">
+        <h1 class="display-5 mb-4">
+            Need a Reliable Home Helper?
+        </h1>
+        <p class="fs-5 mb-4">
+            Submit your inquiry today and get matched with verified helpers.
+        </p>
+        <a href="/user/inquiry" class="btn btn-light py-3 px-5 rounded-pill">
+            Get Started
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "User_Panel/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- HERO / ABOUT SECTION -->
+<div class="container-fluid py-5 bg-light">
+    <div class="container">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0" style="min-height: 420px;">
+                <div class="position-relative h-100">
+                    <img class="position-absolute w-100 h-100 rounded"
+                         src="{% static 'img/about-helper.jpg' %}"
+                         style="object-fit: cover;"
+                         alt="About EzyHelper">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <h5 class="text-primary text-uppercase border-bottom border-4 d-inline-block">About Maid In India</h5>
+                <h1 class="display-5 fw-bold mt-3">Making Home Life Simple & Stress-Free</h1>
+                <p class="mb-4">
+                    Maid In India connects families with trusted, verified home helpers for
+                    daily household needs like cleaning, cooking, babysitting, and elder care.
+                    Our mission is to make hiring reliable help easy, transparent, and safe.
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-white shadow-sm text-center rounded py-4">
+                            <i class="fa fa-user-check fa-2x text-primary mb-2"></i>
+                            <h6 class="mb-0">Verified<small class="d-block text-muted">Helpers</small></h6>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-white shadow-sm text-center rounded py-4">
+                            <i class="fa fa-clock fa-2x text-primary mb-2"></i>
+                            <h6 class="mb-0">Flexible<small class="d-block text-muted">Hiring</small></h6>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-white shadow-sm text-center rounded py-4">
+                            <i class="fa fa-wallet fa-2x text-primary mb-2"></i>
+                            <h6 class="mb-0">Transparent<small class="d-block text-muted">Pricing</small></h6>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-white shadow-sm text-center rounded py-4">
+                            <i class="fa fa-headset fa-2x text-primary mb-2"></i>
+                            <h6 class="mb-0">Support<small class="d-block text-muted">Team</small></h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- HERO / ABOUT END -->
+
+
+<!-- HOW IT WORKS -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h5 class="text-primary text-uppercase border-bottom border-4 d-inline-block">How It Works</h5>
+            <h2 class="fw-bold mt-3">Hire Home Help in 3 Easy Steps</h2>
+            <p class="text-muted">Simple, fast and reliable process trusted by thousands of families.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded h-100">
+                    <i class="fa fa-search fa-3x text-primary mb-3"></i>
+                    <h5>Search Helper</h5>
+                    <p class="small">Choose the service you need and browse verified helpers in your area.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded h-100">
+                    <i class="fa fa-user-check fa-3x text-primary mb-3"></i>
+                    <h5>Verify & Select</h5>
+                    <p class="small">View profiles, experience, and background verification details.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded h-100">
+                    <i class="fa fa-home fa-3x text-primary mb-3"></i>
+                    <h5>Relax at Home</h5>
+                    <p class="small">Get reliable help and enjoy a stress-free home experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- HOW IT WORKS END -->
+
+
+<!-- OUR HELPERS / TEAM SLIDER -->
+<div class="container-fluid py-5 bg-light">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h5 class="text-primary text-uppercase border-bottom border-4 d-inline-block">Our Helpers</h5>
+            <h2 class="fw-bold mt-3">Meet Our Trusted Home Helpers</h2>
+        </div>
+
+        <div class="owl-carousel team-carousel position-relative">
+
+            <!-- Helper 1 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-1.jpg' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h5>Sunita Devi</h5>
+                                <p class="text-primary mb-1">House Cleaning & Cooking</p>
+                                <p class="small mb-2">6+ years experience in daily cleaning and home cooking.</p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Deep Cleaning</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Cooking</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified & Trusted</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.9★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Helper 2 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-4.jpg' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h5>Ramesh Kumar</h5>
+                                <p class="text-primary mb-1">Elder Care Assistant</p>
+                                <p class="small mb-2">Trained in elderly support with medical assistance knowledge.</p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Medical Assistance</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Elder Care</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified & Trusted</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.8★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Helper 3 -->
+            <div class="team-item">
+                <div class="card shadow-sm h-100">
+                    <div class="row g-0">
+                        <div class="col-5">
+                            <img src="{% static 'User_Panel/img/person-3.webp' %}" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-7">
+                            <div class="card-body">
+                                <h5>Anita Sharma</h5>
+                                <p class="text-primary mb-1">Babysitter</p>
+                                <p class="small mb-2">Experienced childcare helper trusted by multiple families.</p>
+                                <ul class="list-unstyled mb-2">
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Childcare</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Cooking Support</li>
+                                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Verified & Trusted</li>
+                                </ul>
+                                <span class="badge bg-success">Rating: 4.9★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- OUR HELPERS END -->
+
+{% endblock %}

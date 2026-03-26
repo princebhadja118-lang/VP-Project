@@ -1,0 +1,55 @@
+{% extends "Admin_Panel/base.html" %}
+
+{% load static %}
+
+{% block content %}
+  <div class="page-header">
+    <h3 class="page-title">Tables</h3>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Tables</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Basic Tables</li>
+      </ol>
+    </nav>
+  </div>
+
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <h4 class="card-title">Area Table</h4>
+          <p class="card-description">
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Area_name</th>
+                  <th>City_name</th>
+                  <th>Delete</th>
+                  <th>Edit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in area %}
+                <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.area_name}}</td>
+                    <td>{{i.city.city_name}}</td>
+                    <td><a class="btn-sm btn-danger" href="/myadmin/delete_area/{{i.id}}">Delete</a></td>
+                    <td><a class="btn-sm btn-success" href="/myadmin/edit_area/{{i.id}}">Edit</a></td>
+                </tr>
+                {% endfor %}
+              </tbody>  
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "User_Panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page Header Start -->
+<div class="container-fluid bg-primary py-5 mb-5">
+    <div class="container py-5 text-center">
+        <h1 class="text-white display-4">Maid Profile</h1>
+        <p class="text-white mb-0">
+            Verified home helper details and experience
+        </p>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Profile Section Start -->
+<div class="container mb-5">
+    <div class="row g-4">
+        <!-- Profile Image & Basic Info -->
+        <div class="col-lg-4">
+            <div class="bg-light rounded shadow-sm p-4 text-center">
+                <img src="{% static 'User_Panel/img/person-2.jpg' %}"
+                     class="rounded-circle mb-3"
+                     style="width:180px;height:180px;object-fit:cover;">
+
+                <h3 class="mb-1">Priya Sharma</h3>
+                <p class="text-primary fst-italic mb-2">Full-Time Maid</p>
+
+                <span class="badge bg-success mb-3">
+                    <i class="fa fa-check-circle me-1"></i> Verified
+                </span>
+
+                <p class="mb-1">
+                    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+                    Andheri, Mumbai, Maharashtra
+                </p>
+
+                <p class="mb-3">
+                    <i class="fa fa-briefcase text-primary me-2"></i>
+                    5+ Years Experience
+                </p>
+
+                <a href="/user/appointment" class="btn btn-primary w-100 mb-2">
+                    <i class="fa fa-calendar-check me-2"></i> Book Appointment
+                </a>
+
+                <a href="/user/inquiry" class="btn btn-outline-primary w-100">
+                    <i class="fa fa-envelope me-2"></i> Send Inquiry
+                </a>
+            </div>
+        </div>
+
+        <!-- Detailed Information -->
+        <div class="col-lg-8">
+            <div class="bg-light rounded shadow-sm p-4 mb-4">
+                <h4 class="border-bottom pb-2 mb-3">About Maid</h4>
+                <p>
+                    Priya Sharma is a professionally trained full-time maid with more than
+                    5 years of experience in household management. She is skilled in
+                    cooking, cleaning, laundry, and taking care of daily household tasks.
+                    Known for her punctuality, honesty, and discipline.
+                </p>
+            </div>
+
+            <div class="bg-light rounded shadow-sm p-4 mb-4">
+                <h4 class="border-bottom pb-2 mb-3">Skills & Services</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check text-primary me-2"></i> House Cleaning</li>
+                            <li><i class="fa fa-check text-primary me-2"></i> Cooking (Veg/Non-Veg)</li>
+                            <li><i class="fa fa-check text-primary me-2"></i> Laundry & Ironing</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check text-primary me-2"></i> Dish Washing</li>
+                            <li><i class="fa fa-check text-primary me-2"></i> Grocery Assistance</li>
+                            <li><i class="fa fa-check text-primary me-2"></i> Child Friendly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-light rounded shadow-sm p-4 mb-4">
+                <h4 class="border-bottom pb-2 mb-3">Availability</h4>
+                <p>
+                    <strong>Working Type:</strong> Full-Time<br>
+                    <strong>Working Hours:</strong> 9 AM – 7 PM<br>
+                    <strong>Days:</strong> Monday to Saturday
+                </p>
+            </div>
+
+            <div class="bg-light rounded shadow-sm p-4">
+                <h4 class="border-bottom pb-2 mb-3">Additional Information</h4>
+                <p>
+                    <strong>Languages:</strong> Hindi, Marathi<br>
+                    <strong>Preferred Location:</strong> Mumbai Suburbs<br>
+                    <strong>Expected Salary:</strong> ₹12,000 – ₹15,000 / month
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Profile Section End -->
+
+{% endblock %}
